@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resonance CBT App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome/Selection Screen -->
+    <div id="welcome-screen" class="container">
+        <h1 style="color:#059669;">Welcome to Resonance CBT App</h1>
+        <h3 style="color:#4b5563; font-style:italic; margin-top:-10px;">By Mr. Gbadamosi</h3>
+        <p>Please log in and check the subjects you wish to sit for today:</p>
+        
+        <div class="setup-box">
+            <label for="student-name"><strong>Candidate Full Name:</strong></label>
+            <input type="text" id="student-name" placeholder="Enter your name here..." style="width:96%; padding:10px; font-size:16px; margin:5px 0 20px 0; border:1px solid #cbd5e1; border-radius:5px;">
+
+            <label><strong>Select Subjects for Mock (20 Questions / 20 Mins each):</strong></label>
+            <div id="subject-checkboxes" style="background:blue; border:1px solid #cbd5e1; padding:15px; border-radius:5px; margin-top:5px;">
+                <!-- JavaScript automatically places subject choices here! -->
+            </div>
+            
+            <button class="btn exam-btn" style="margin-top: 25px; width: 100%; background-color:#059669;" onclick="launchMockExam()">Launch Exam Session</button>
+        </div>
+
+        <!-- NEW: Score History Panel Box -->
+        <div class="setup-box" style="margin-top:25px; background:#f1f5f9;">
+            <h3>📊 Saved Performance History</h3>
+            <div id="history-log" style="max-height:150px; overflow-y:auto; background:white; padding:10px; border-radius:5px; border:1px solid #cbd5e1; font-size:14px; color:#334155;">
+                No past attempts recorded on this PC yet.
+            </div>
+            <button class="btn btn-secondary" style="margin-top:10px; padding:6px 12px; font-size:12px;" onclick="clearHistoryLog()">Clear History Log</button>
+        </div>
+    </div>
+
+    <!-- Active Exam Testing Interface -->
+    <div id="exam-screen" class="container hidden">
+        <div class="header">
+            <h2 id="exam-title">Exam Mode</h2>
+            <div id="timer">Time Left: 00:00</div>
+        </div>
+        
+        <div class="main-layout">
+            <div class="quiz-area">
+                <div class="question-container">
+                    <!-- NEW: Dynamic Diagram Image Element Box -->
+                    <div id="question-diagram-container" class="hidden" style="margin-bottom:15px; text-align:center;">
+                        <img id="question-image" src="" alt="Exam Diagram" style="max-width:100%; max-height:220px; border:1px solid #cbd5e1; padding:5px; background:white; border-radius:4px;">
+                    </div>
+                    
+                    <div id="question-text">Loading question...</div>
+                    <div id="options-container"></div>
+                </div>
+                <div class="nav-bar">
+                    <button id="prev-btn" class="btn btn-secondary" onclick="prevQuestion()">◀ Previous</button>
+                    <button class="btn btn-danger" onclick="confirmSubmit()">Submit Exam</button>
+                    <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Next ▶</button>
+                </div>
+            </div>
+
+            <!-- CBT Calculator Sidebar -->
+            <div class="calculator-sidebar">
+                <h3>CBT Calculator</h3>
+                <input type="text" id="calc-display" readonly>
+                <div class="calc-grid">
+                    <button onclick="clearCalc()">C</button>
+                    <button onclick="pressCalc('/')">/</button>
+                    <button onclick="pressCalc('*')">*</button>
+                    <button onclick="pressCalc('-')">-</button>
+                    <button onclick="pressCalc('7')">7</button>
+                    <button onclick="pressCalc('8')">8</button>
+                    <button onclick="pressCalc('9')">9</button>
+                    <button onclick="pressCalc('+')">+</button>
+                    <button onclick="pressCalc('4')">4</button>
+                    <button onclick="pressCalc('5')">5</button>
+                    <button onclick="pressCalc('6')">6</button>
+                    <button class="equal-btn" onclick="solveCalc()">=</button>
+                    <button onclick="pressCalc('1')">1</button>
+                    <button onclick="pressCalc('2')">2</button>
+                    <button onclick="pressCalc('3')">3</button>
+                    <button onclick="pressCalc('0')">0</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Display Panel -->
+    <div id="result-screen" class="container hidden">
+        <h2>Performance Summary</h2>
+        <div class="score-box">
+            <p id="score-text">You scored 0 out of 0</p>
+            <h3 id="percentage-text">0%</h3>
+        </div>
+        
+        <h3>Review Correct Answers:</h3>
+        <div id="review-container"></div>
+
+        <button class="btn btn-primary" style="margin-top:20px;" onclick="resetApp()">Return to Login Dashboard</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
